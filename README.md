@@ -122,7 +122,7 @@ bash install.sh --no-packages --no-aur
 sudo pacman -S hyprland waybar rofi-wayland dunst kitty grim slurp hyprlock hypridle hyprpaper brightnessctl playerctl wl-clipboard cliphist polkit-gnome xdg-desktop-portal-hyprland pipewire pipewire-pulse wireplumber thunar firefox ttf-meslo-nerd ttf-jetbrains-mono-nerd ttf-firacode-nerd noto-fonts-emoji networkmanager blueman bluez bluez-utils nm-connection-editor jq
 
 # 2. AUR packages
-yay -S wlogout grimblast-git bibata-cursor-theme-bin tela-circle-icon-theme-bin
+yay -S wlogout grimblast-git bibata-cursor-theme-bin tela-circle-icon-theme-git
 
 # 3. Link config
 bash Hyprland/install.sh --no-packages --no-aur

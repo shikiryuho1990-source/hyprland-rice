@@ -318,7 +318,7 @@ if [[ "$SKIP_AUR" == false && "$SKIP_PACKAGES" == false ]]; then
         wlogout
         grimblast-git
         bibata-cursor-theme-bin
-        tela-circle-icon-theme-bin
+        tela-circle-icon-theme-git
         catppuccin-sddm-theme
     )
 
