@@ -1,0 +1,34 @@
+{
+    "layout": [
+        {
+            "label"    : "lock",
+            "action"   : "hyprlock",
+            "text"     : "Lock",
+            "keybind"  : "L"
+        },
+        {
+            "label"    : "logout",
+            "action"   : "hyprctl dispatch exit",
+            "text"     : "Logout",
+            "keybind"  : "E"
+        },
+        {
+            "label"    : "shutdown",
+            "action"   : "systemctl poweroff",
+            "text"     : "Shutdown",
+            "keybind"  : "S"
+        },
+        {
+            "label"    : "reboot",
+            "action"   : "systemctl reboot",
+            "text"     : "Reboot",
+            "keybind"  : "R"
+        },
+        {
+            "label"    : "sleep",
+            "action"   : "systemctl suspend",
+            "text"     : "Sleep",
+            "keybind"  : "U"
+        }
+    ]
+}

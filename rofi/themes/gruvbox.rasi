@@ -1,0 +1,173 @@
+/*****************************************************************
+   ROFI THEME  —  Gruvbox Dark
+   Warm retro, cozy, high contrast
+*****************************************************************/
+
+* {
+    /* Gruvbox Dark palette */
+    bg:         #282828;
+    bg-dim:     #32302f;
+    bg-light:   #3c3836;
+    border:     #504945;
+    text:       #ebdbb2;
+    text-dim:   #a89984;
+    text-bright: #fbf1c7;
+    red:        #cc241d;
+    green:      #98971a;
+    yellow:     #d79921;
+    blue:       #458588;
+    purple:     #b16286;
+    aqua:       #689d6a;
+    orange:     #d65d0e;
+    gray:       #7c6f64;
+    fg-orange:  #fe8019;
+    fg-green:   #b8bb26;
+    fg-yellow:  #fabd2f;
+    fg-blue:    #83a598;
+    fg-purple:  #d3869b;
+    fg-aqua:    #8ec07c;
+    fg-red:     #fb4934;
+
+    font: "MesloLGM Nerd Font 14";
+
+    bg-col:            @bg;
+    bg-col-light:      @bg-light;
+    border-col:        @border;
+    selected-col:      @fg-orange;
+    selected-fg-col:   @bg;
+    fg-col:            @text;
+    fg-col-dim:        @text-dim;
+    urgent-col:        @fg-red;
+}
+
+window {
+    width: 600px;
+    y-offset: 80px;
+    location: north;
+    anchor: north;
+    border-radius: 16px;
+    border: 2px;
+    border-color: @border-col;
+    background-color: @bg-col;
+    padding: 12px;
+    text-color: @fg-col;
+    cursor: "default";
+}
+
+mainbox {
+    children: [inputbar, listview];
+    spacing: 10px;
+    padding: 0;
+}
+
+inputbar {
+    children: [prompt, entry, case-indicator];
+    background-color: @bg-col-light;
+    border-radius: 12px;
+    padding: 8px 16px;
+    spacing: 8px;
+}
+
+prompt {
+    text-color: @fg-orange;
+    font: "MesloLGM Nerd Font 14";
+}
+
+entry {
+    text-color: @fg-col;
+    font: "MesloLGM Nerd Font 14";
+    cursor: text;
+    placeholder: "Search…";
+    placeholder-color: @text-dim;
+}
+
+case-indicator { text-color: @text-dim; }
+
+listview {
+    lines: 8;
+    columns: 1;
+    fixed-height: false;
+    dynamic: true;
+    spacing: 4px;
+    padding: 4px 0;
+    cursor: "default";
+}
+
+element {
+    padding: 10px 14px;
+    border-radius: 10px;
+    background-color: transparent;
+    text-color: @fg-col;
+    cursor: pointer;
+}
+
+element normal.normal {
+    background-color: transparent;
+    text-color: @fg-col;
+}
+
+element selected {
+    background-color: @selected-col;
+    text-color: @selected-fg-col;
+}
+
+element urgent.normal {
+    background-color: transparent;
+    text-color: @urgent-col;
+}
+
+element selected.urgent {
+    background-color: @urgent-col;
+    text-color: @selected-fg-col;
+}
+
+element icon {
+    size: 24px;
+    padding: 0 8px 0 0;
+}
+
+element-text {
+    font: "MesloLGM Nerd Font 13";
+    text-color: inherit;
+    cursor: inherit;
+    vertical-align: 0.5;
+    highlight: bold;
+}
+
+scrollbar {
+    width: 6px;
+    border-radius: 4px;
+    background-color: @bg-col-light;
+    handle-color: @fg-orange;
+    handle-width: 6px;
+    padding: 0 4px;
+}
+
+sidebar { spacing: 2px; padding: 6px 0; }
+
+button {
+    padding: 8px 16px;
+    border-radius: 8px;
+    background-color: transparent;
+    text-color: @fg-col-dim;
+    cursor: pointer;
+}
+
+button selected {
+    background-color: @selected-col;
+    text-color: @selected-fg-col;
+}
+
+error-message {
+    padding: 12px;
+    border-radius: 10px;
+    background-color: @bg-col-light;
+    text-color: @fg-col;
+}
+
+textbox {
+    padding: 8px;
+    border-radius: 8px;
+    background-color: @bg-col-light;
+    text-color: @fg-col-dim;
+}

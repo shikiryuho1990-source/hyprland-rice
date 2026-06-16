@@ -1,0 +1,43 @@
+# ============================================================
+# THEME: Gruvbox
+# Unified palette for all components
+# ============================================================
+THEME_NAME="Gruvbox 🪵"
+THEME_SLUG="gruvbox"
+
+# ---- Gruvbox Dark Palette ---- #
+ROSEWATER=f4a261
+FLAMINGO=e76f51
+PINK=cc241d
+MAUVE=fe8019
+RED=cc241d
+MAROON=9d0006
+PEACH=fe8019
+YELLOW=d79921
+GREEN=98971a
+TEAL=689d6a
+SKY=458588
+SAPPHIRE=458588
+BLUE=458588
+LAVENDER=83a598
+TEXT=ebdbb2
+SUBTEXT1=d5c4a1
+SUBTEXT0=bdae93
+OVERLAY2=a89984
+OVERLAY1=928374
+OVERLAY0=7c6f64
+SURFACE2=665c54
+SURFACE1=504945
+SURFACE0=3c3836
+BASE=282828
+MANTLE=1d2021
+CRUST=141617
+
+# ---- Icon / Cursor / Wallpaper ---- #
+ICON_THEME="Tela-circle-dark"
+CURSOR_THEME="Bibata-Modern-Classic"
+WALLPAPER_FILE="gruvbox.jpg"
+WALLPAPER_URL="https://raw.githubusercontent.com/catppuccin/wallpapers/main/backgrounds/mocha/temple.jpg"
+
+# ---- Hyprland theme file to source ---- #
+HYPR_THEME="gruvbox.conf"

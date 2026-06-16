@@ -1,0 +1,97 @@
+[global]
+    monitor = 0
+    follow = mouse
+    geometry = "400x8-20+60"
+    indicate_hidden = yes
+    shrink = no
+    transparency = 0
+    separator_height = 2
+    padding = 16
+    horizontal_padding = 16
+    frame_width = 2
+    frame_color = "#<<MAUVE>>"
+    separator_color = frame
+    sort = yes
+    idle_threshold = 120
+    font = "MesloLGM Nerd Font 11"
+    line_height = 4
+    markup = full
+    format = "<span font_desc='MesloLGM Nerd Font 13' color='#cba6f7'>%a</span>\n<b>%s</b>\n%b"
+    alignment = left
+    vertical_alignment = top
+    show_age_threshold = 60
+    word_wrap = yes
+    ellipsize = middle
+    ignore_newline = no
+    stack_duplicates = true
+    hide_duplicate_count = false
+    show_indicators = yes
+    icon_position = left
+    min_icon_size = 32
+    max_icon_size = 64
+    icon_path = /usr/share/icons/Tela-circle/16/status/:/usr/share/icons/Tela-circle/16/devices/
+    sticky_history = yes
+    history_length = 50
+    dmenu = /usr/bin/rofi -dmenu -config ~/.config/rofi/config.rasi -p dunst
+    browser = /usr/bin/firefox
+    always_run_script = true
+    title = Dunst
+    class = Dunst
+    corner_radius = 12
+    ignore_dbusclose = false
+    force_xwayland = false
+    mouse_left = close_current
+    mouse_middle = do_action
+    mouse_right = context
+
+[shortcuts]
+    close = ctrl+space
+    close_all = ctrl+shift+space
+    history = ctrl+grave
+    context = ctrl+shift+period
+
+[urgency_low]
+    background = "#<<SURFACE0>>"
+    foreground = "#<<SUBTEXT0>>"
+    timeout = 5
+    frame_color = "#<<SURFACE2>>"
+
+[urgency_normal]
+    background = "#<<BASE>>"
+    foreground = "#<<TEXT>>"
+    timeout = 7
+    frame_color = "#<<MAUVE>>"
+
+[urgency_critical]
+    background = "#<<BASE>>"
+    foreground = "#<<TEXT>>"
+    timeout = 0
+    frame_color = "#<<RED>>"
+    icon = /usr/share/icons/Tela-circle/16/status/dialog-warning.svg
+
+# Overrides
+[overrides]
+    [overrides.*]
+    background = "#<<BASE>>"
+
+[spotify]
+    appname = Spotify
+    urgency = normal
+    icon = spotify
+    skip_display = false
+
+[firefox]
+    appname = firefox
+    urgency = normal
+
+[thunderbird]
+    appname = Thunderbird
+    urgency = normal
+
+[telegram]
+    appname = Telegram
+    urgency = normal
+
+[discord]
+    appname = Discord
+    urgency = normal

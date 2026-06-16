@@ -1,0 +1,462 @@
+/* ============================================================
+   WAYBAR STYLE  —  Catppuccin Mocha  (upgraded)
+   Modern, glassmorphism, gradients, animated
+   ============================================================ */
+
+@define-color rosewater #<<ROSEWATER>>;
+@define-color flamingo #<<FLAMINGO>>;
+@define-color pink #<<PINK>>;
+@define-color mauve #<<MAUVE>>;
+@define-color red #<<RED>>;
+@define-color maroon #<<MAROON>>;
+@define-color peach #<<PEACH>>;
+@define-color yellow #<<YELLOW>>;
+@define-color green #<<GREEN>>;
+@define-color teal #<<TEAL>>;
+@define-color sky #<<SKY>>;
+@define-color sapphire #<<SAPPHIRE>>;
+@define-color blue #<<BLUE>>;
+@define-color lavender #<<LAVENDER>>;
+@define-color text #<<TEXT>>;
+@define-color subtext1 #<<SUBTEXT1>>;
+@define-color subtext0 #<<SUBTEXT0>>;
+@define-color overlay2 #<<OVERLAY2>>;
+@define-color overlay1 #<<OVERLAY1>>;
+@define-color overlay0 #<<OVERLAY0>>;
+@define-color surface2 #<<SURFACE2>>;
+@define-color surface1 #<<SURFACE1>>;
+@define-color surface0 #<<SURFACE0>>;
+@define-color base #<<BASE>>;
+@define-color mantle #<<MANTLE>>;
+@define-color crust #<<CRUST>>;
+
+/* ---- Global Reset ---- */
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "MesloLGM Nerd Font", "JetBrainsMono Nerd Font", "FiraCode Nerd Font", sans-serif;
+    font-size: 14px;
+    min-height: 0;
+    font-weight: 500;
+}
+
+/* ---- Bar Background ---- */
+window#waybar {
+    background: transparent;
+    color: @text;
+    transition: all 0.3s ease;
+}
+
+window#waybar.hidden {
+    opacity: 0.15;
+}
+
+/* ---- All Modules Base ---- */
+#workspaces,
+#window,
+#clock,
+#pulseaudio,
+#network,
+#bluetooth,
+#cpu,
+#memory,
+#disk,
+#tray,
+#custom-menu,
+#custom-power,
+#custom-notification,
+#custom-weather,
+#custom-player,
+#custom-updates,
+#custom-privacy,
+#custom-player,
+#group-media,
+#group-system,
+#group-network {
+    padding: 0 12px;
+    margin: 3px 2px;
+    background: alpha(@surface0, 0.85);
+    border: 1px solid alpha(@surface1, 0.4);
+    border-radius: 10px;
+    transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ---- Hover effect for clickable modules ---- */
+#pulseaudio:hover,
+#network:hover,
+#bluetooth:hover,
+#cpu:hover,
+#memory:hover,
+#disk:hover,
+#clock:hover,
+#custom-player:hover,
+#custom-notification:hover,
+#custom-updates:hover,
+#custom-weather:hover {
+    background: alpha(@surface1, 0.8);
+    border-color: alpha(@mauve, 0.3);
+}
+
+/* ============================================================
+   WORKSPACES
+   ============================================================ */
+#workspaces {
+    background: alpha(@surface0, 0.85);
+    padding: 0 4px;
+    margin: 3px 2px;
+    border-radius: 10px;
+    border: 1px solid alpha(@surface1, 0.3);
+}
+
+#workspaces button {
+    padding: 0 8px;
+    margin: 3px 2px;
+    border-radius: 8px;
+    background: transparent;
+    color: @overlay0;
+    font-weight: 500;
+    font-size: 13px;
+    transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+#workspaces button:hover {
+    background: alpha(@surface1, 0.7);
+    color: @text;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+#workspaces button.active {
+    background: @mauve;
+    color: @base;
+    min-width: 28px;
+    font-weight: 700;
+    box-shadow: 0 0 12px alpha(@mauve, 0.4);
+}
+
+#workspaces button.urgent {
+    background: @red;
+    color: @base;
+    animation: urgent-pulse 1s ease-in-out infinite;
+}
+
+#workspaces button.empty {
+    color: @overlay0;
+    font-weight: 400;
+}
+
+#workspaces button.persistent {
+    color: @overlay0;
+}
+
+@keyframes urgent-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+/* ============================================================
+   WINDOW TITLE
+   ============================================================ */
+#window {
+    background: alpha(@surface0, 0.85);
+    padding: 0 20px;
+    margin: 3px 2px;
+    border-radius: 10px;
+    color: @subtext0;
+    font-size: 13px;
+    font-weight: 400;
+    border: 1px solid alpha(@surface1, 0.3);
+}
+
+window#waybar.empty #window {
+    background: transparent;
+    border: none;
+}
+
+/* ============================================================
+   CLOCK
+   ============================================================ */
+#clock {
+    background: alpha(@surface0, 0.85);
+    padding: 0 18px;
+    margin: 3px 2px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    color: @text;
+    border: 1px solid alpha(@surface1, 0.3);
+}
+
+#clock:hover {
+    background: alpha(@surface1, 0.8);
+    border-color: alpha(@mauve, 0.3);
+}
+
+/* ============================================================
+   PULSEAUDIO
+   ============================================================ */
+#pulseaudio {
+    color: @text;
+    font-size: 15px;
+    min-width: 28px;
+}
+
+#pulseaudio.muted {
+    color: @red;
+}
+
+#pulseaudio.bluetooth {
+    color: @blue;
+}
+
+/* ============================================================
+   NETWORK
+   ============================================================ */
+#network {
+    color: @green;
+    font-size: 15px;
+}
+
+#network.disconnected {
+    color: @red;
+}
+
+#network.disabled {
+    color: @overlay0;
+}
+
+#network.linked {
+    color: @yellow;
+}
+
+/* ============================================================
+   BLUETOOTH
+   ============================================================ */
+#bluetooth {
+    color: @blue;
+    font-size: 15px;
+}
+
+#bluetooth.disabled,
+#bluetooth.off {
+    color: @overlay0;
+}
+
+#bluetooth.on {
+    color: @blue;
+}
+
+#bluetooth.connected {
+    color: @green;
+}
+
+/* ============================================================
+   SYSTEM MONITORS
+   ============================================================ */
+#cpu {
+    color: @peach;
+    font-size: 13px;
+}
+
+#cpu.warning {
+    color: @yellow;
+}
+
+#cpu.critical {
+    color: @red;
+}
+
+#memory {
+    color: @green;
+    font-size: 13px;
+}
+
+#memory.warning {
+    color: @yellow;
+}
+
+#memory.critical {
+    color: @red;
+}
+
+#disk {
+    color: @sky;
+    font-size: 13px;
+}
+
+#disk.warning {
+    color: @yellow;
+}
+
+#disk.critical {
+    color: @red;
+}
+
+/* ============================================================
+   CUSTOM MODULES
+   ============================================================ */
+#custom-menu {
+    color: @mauve;
+    font-size: 20px;
+    padding: 0 14px;
+    border: 1px solid alpha(@surface1, 0.3);
+}
+
+#custom-menu:hover {
+    background: alpha(@mauve, 0.15);
+    border-color: alpha(@mauve, 0.3);
+}
+
+#custom-power {
+    color: @red;
+    font-size: 18px;
+    padding: 0 14px;
+    border: 1px solid alpha(@surface1, 0.3);
+}
+
+#custom-power:hover {
+    background: alpha(@red, 0.15);
+    border-color: alpha(@red, 0.3);
+}
+
+#custom-notification {
+    color: @mauve;
+    font-size: 13px;
+}
+
+#custom-weather {
+    color: @teal;
+    font-size: 13px;
+}
+
+/* ---- Now Playing ---- */
+#custom-player {
+    color: @green;
+    font-size: 13px;
+    font-weight: 400;
+    padding: 0 16px;
+    min-width: 120px;
+    max-width: 280px;
+}
+
+#custom-player.paused {
+    color: @subtext0;
+    font-style: italic;
+}
+
+#custom-player.stopped {
+    color: @overlay0;
+}
+
+/* ---- Package Updates ---- */
+#custom-updates {
+    color: @sky;
+    font-size: 13px;
+}
+
+#custom-updates.warning {
+    color: @yellow;
+}
+
+#custom-updates.critical {
+    color: @red;
+    font-weight: 700;
+}
+
+/* ============================================================
+   TRAY
+   ============================================================ */
+#tray {
+    background: alpha(@surface0, 0.85);
+    padding: 0 10px;
+    margin: 3px 2px;
+    border-radius: 10px;
+    border: 1px solid alpha(@surface1, 0.3);
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: alpha(@red, 0.2);
+    border-radius: 6px;
+}
+
+/* ============================================================
+   GROUPS
+   ============================================================ */
+#group-media {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 3px 0;
+}
+
+#group-system {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 3px 0;
+}
+
+#group-system #cpu,
+#group-system #memory,
+#group-system #disk,
+#group-system #custom-updates {
+    margin: 0 1px;
+    border-radius: 8px;
+}
+
+#group-network {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 3px 0;
+}
+
+#group-network #network,
+#group-network #bluetooth,
+#group-network #pulseaudio,
+#group-network #custom-weather,
+#group-network #custom-power {
+    margin: 0 1px;
+    border-radius: 8px;
+}
+
+/* ============================================================
+   TOOLTIPS
+   ============================================================ */
+tooltip {
+    background: @crust;
+    border: 1px solid @surface1;
+    border-radius: 12px;
+    padding: 10px 14px;
+}
+
+tooltip label {
+    color: @text;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+tooltip label b {
+    color: @mauve;
+}
+
+/* ============================================================
+   STATES / ANIMATIONS
+   ============================================================ */
+#custom-player:hover {
+    background: alpha(@green, 0.1);
+}
+
+@keyframes slide-in {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+window#waybar {
+    animation: slide-in 0.3s ease;
+}

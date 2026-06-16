@@ -1,0 +1,43 @@
+# ============================================================
+# THEME: Tokyo Night
+# Unified palette for all components
+# ============================================================
+THEME_NAME="Tokyo Night 🌃"
+THEME_SLUG="tokyo-night"
+
+# ---- Tokyo Night Palette ---- #
+ROSEWATER=f5e0dc
+FLAMINGO=f2cdcd
+PINK=ff9e64
+MAUVE=bb9af7
+RED=f7768e
+MAROON=db4b4b
+PEACH=ff9e64
+YELLOW=e0af68
+GREEN=9ece6a
+TEAL=1abc9c
+SKY=7dcfff
+SAPPHIRE=7aa2f7
+BLUE=7aa2f7
+LAVENER=b4befe
+TEXT=c0caf5
+SUBTEXT1=a9b1d6
+SUBTEXT0=565f89
+OVERLAY2=565f89
+OVERLAY1=3b4261
+OVERLAY0=2f3346
+SURFACE2=3b4261
+SURFACE1=2f3346
+SURFACE0=24283b
+BASE=1a1b26
+MANTLE=16161e
+CRUST=0f0f17
+
+# ---- Icon / Cursor / Wallpaper ---- #
+ICON_THEME="Tela-circle-dark"
+CURSOR_THEME="Bibata-Modern-Classic"
+WALLPAPER_FILE="tokyo-night.jpg"
+WALLPAPER_URL="https://raw.githubusercontent.com/catppuccin/wallpapers/main/backgrounds/mocha/blue-mountain.jpg"
+
+# ---- Hyprland theme file to source ---- #
+HYPR_THEME="tokyo-night.conf"

@@ -1,0 +1,110 @@
+/* ============================================================
+   WLOGOUT  —  Power Menu  ·  Catppuccin Mocha
+   ============================================================ */
+
+@define-color rosewater #<<ROSEWATER>>;
+@define-color flamingo  #<<FLAMINGO>>;
+@define-color pink      #<<PINK>>;
+@define-color mauve     #<<MAUVE>>;
+@define-color red       #<<RED>>;
+@define-color maroon    #<<MAROON>>;
+@define-color peach     #<<PEACH>>;
+@define-color yellow    #<<YELLOW>>;
+@define-color green     #<<GREEN>>;
+@define-color teal      #<<TEAL>>;
+@define-color sky       #<<SKY>>;
+@define-color sapphire  #<<SAPPHIRE>>;
+@define-color blue      #<<BLUE>>;
+@define-color lavender  #<<LAVENDER>>;
+@define-color text      #<<TEXT>>;
+@define-color subtext1  #<<SUBTEXT1>>;
+@define-color subtext0  #<<SUBTEXT0>>;
+@define-color overlay2  #<<OVERLAY2>>;
+@define-color overlay1  #<<OVERLAY1>>;
+@define-color overlay0  #<<OVERLAY0>>;
+@define-color surface2  #<<SURFACE2>>;
+@define-color surface1  #<<SURFACE1>>;
+@define-color surface0  #<<SURFACE0>>;
+@define-color base      #<<BASE>>;
+@define-color mantle    #<<MANTLE>>;
+@define-color crust     #<<CRUST>>;
+
+* {
+    background-image: none;
+    font-family: "MesloLGM Nerd Font", "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+window {
+    background-color: rgba(30, 30, 46, 0.80);
+    backdrop-filter: blur(10px);
+}
+
+button {
+    background-color: @surface0;
+    color: @text;
+    border: 2px solid @surface1;
+    border-radius: 16px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 28px;
+    margin: 8px;
+    padding: 12px 28px 44px;
+    min-width: 100px;
+    min-height: 80px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+button:focus,
+button:active,
+button:hover {
+    background-color: @mauve;
+    color: @base;
+    border-color: @mauve;
+    box-shadow: 0 0 24px rgba(203, 166, 247, 0.35);
+    transform: translateY(-3px) scale(1.04);
+}
+
+/* ---- Icon text (Nerd Font) ---- */
+#lock::before     { content: "󰌾"; }
+#logout::before   { content: "󰍃"; }
+#shutdown::before { content: "⏻"; }
+#reboot::before   { content: "󰜉"; }
+#sleep::before    { content: "󰤄"; }
+
+#lock {
+    color: @sky;
+}
+#lock:hover {
+    color: @base;
+}
+
+#logout {
+    color: @peach;
+}
+#logout:hover {
+    color: @base;
+}
+
+#shutdown {
+    color: @red;
+}
+#shutdown:hover {
+    color: @base;
+}
+
+#reboot {
+    color: @green;
+}
+#reboot:hover {
+    color: @base;
+}
+
+#sleep {
+    color: @blue;
+}
+#sleep:hover {
+    color: @base;
+}

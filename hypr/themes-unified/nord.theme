@@ -1,0 +1,43 @@
+# ============================================================
+# THEME: Nord
+# Unified palette for all components
+# ============================================================
+THEME_NAME="Nord ❄️"
+THEME_SLUG="nord"
+
+# ---- Nord Palette ---- #
+ROSEWATER=d08770
+FLAMINGO=bf616a
+PINK=b48ead
+MAUVE=88c0d0
+RED=bf616a
+MAROON=ab4a52
+PEACH=d08770
+YELLOW=ebcb8b
+GREEN=a3be8c
+TEAL=8fbcbb
+SKY=88c0d0
+SAPPHIRE=81a1c1
+BLUE=5e81ac
+LAVENDER=81a1c1
+TEXT=eceff4
+SUBTEXT1=e5e9f0
+SUBTEXT0=d8dee9
+OVERLAY2=8aa2b5
+OVERLAY1=62788c
+OVERLAY0=516477
+SURFACE2=4c6178
+SURFACE1=434c5e
+SURFACE0=3b4252
+BASE=2e3440
+MANTLE=252a38
+CRUST=1c202b
+
+# ---- Icon / Cursor / Wallpaper ---- #
+ICON_THEME="Tela-circle-dark"
+CURSOR_THEME="Bibata-Modern-Classic"
+WALLPAPER_FILE="nord.jpg"
+WALLPAPER_URL="https://raw.githubusercontent.com/catppuccin/wallpapers/main/backgrounds/mocha/snow.jpg"
+
+# ---- Hyprland theme file to source ---- #
+HYPR_THEME="nord.conf"

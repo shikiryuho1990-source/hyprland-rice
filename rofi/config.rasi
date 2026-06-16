@@ -1,0 +1,20 @@
+configuration {
+    modi: "drun,run,window,filebrowser,emoji";
+    show-icons: true;
+    display-drun: "   Apps";
+    display-run: "   Run";
+    display-window: "   Windows";
+    display-filebrowser: "   Files";
+    display-emoji: "   Emoji";
+    icon-theme: "Tela-circle";
+    terminal: "kitty";
+    drun-display-format: "{name}";
+    window-display-format: "{name}";
+    sidebar-mode: false;
+    hide-scrollbar: true;
+    disable-history: false;
+    click-to-exit: true;
+    sort: true;
+}
+
+@theme "~/.config/rofi/themes/minimal.rasi";

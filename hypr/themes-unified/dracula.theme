@@ -1,0 +1,43 @@
+# ============================================================
+# THEME: Dracula
+# Unified palette for all components
+# ============================================================
+THEME_NAME="Dracula 🧛"
+THEME_SLUG="dracula"
+
+# ---- Dracula Palette ---- #
+ROSEWATER=fce8d5
+FLAMINGO=ffb86c
+PINK=ff79c6
+MAUVE=bd93f9
+RED=ff5555
+MAROON=ff6e6e
+PEACH=ffb86c
+YELLOW=f1fa8c
+GREEN=50fa7b
+TEAL=50fad8
+SKY=8be9fd
+SAPPHIRE=8be9fd
+BLUE=8be9fd
+LAVENDER=bd93f9
+TEXT=f8f8f2
+SUBTEXT1=e8e8e2
+SUBTEXT0=c8c8c2
+OVERLAY2=a8a8a2
+OVERLAY1=888882
+OVERLAY0=686862
+SURFACE2=565860
+SURFACE1=44475a
+SURFACE0=343746
+BASE=282a36
+MANTLE=1e202b
+CRUST=161821
+
+# ---- Icon / Cursor / Wallpaper ---- #
+ICON_THEME="Tela-circle-dark"
+CURSOR_THEME="Bibata-Modern-Classic"
+WALLPAPER_FILE="dracula.jpg"
+WALLPAPER_URL="https://raw.githubusercontent.com/catppuccin/wallpapers/main/backgrounds/mocha/lake.jpg"
+
+# ---- Hyprland theme file to source ---- #
+HYPR_THEME="dracula.conf"

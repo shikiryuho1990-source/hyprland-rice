@@ -1,0 +1,321 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 36,
+    "mod": "dock",
+    "spacing": 6,
+    "margin-top": 6,
+    "margin-bottom": 0,
+    "margin-left": 6,
+    "margin-right": 6,
+    "output": null,
+    "exclusive": true,
+    "passthrough": false,
+    "gtk-layer-shell": true,
+    "ipc": true,
+    "name": "waybar",
+
+    "modules-left": [
+        "custom/menu",
+        "hyprland/workspaces"
+    ],
+
+    "modules-center": [
+        "hyprland/window"
+    ],
+
+    "modules-right": [
+        "group/media",
+        "custom/notification",
+        "group/system",
+        "tray",
+        "group/network",
+        "clock"
+    ],
+
+    /* ============================================================
+       GROUPS — collapsible module groups
+       ============================================================ */
+    "group/media": {
+        "orientation": "horizontal",
+        "modules": [
+            "custom/player"
+        ]
+    },
+
+    "group/system": {
+        "orientation": "horizontal",
+        "modules": [
+            "cpu",
+            "memory",
+            "disk",
+            "custom/updates"
+        ]
+    },
+
+    "group/network": {
+        "orientation": "horizontal",
+        "modules": [
+            "network",
+            "bluetooth",
+            "pulseaudio",
+            "custom/weather",
+            "custom/power"
+        ]
+    },
+
+    /* ============================================================
+       WORKSPACES
+       ============================================================ */
+    "hyprland/workspaces": {
+        "format": "{name}",
+        "format-icons": {
+            "1": "󰈹",
+            "2": "",
+            "3": "󰨞",
+            "4": "󰉋",
+            "5": "󰓇",
+            "6": "",
+            "7": "",
+            "8": "",
+            "9": "",
+            "10": "󰊗"
+        },
+        "on-click": "activate",
+        "on-scroll-up": "hyprctl dispatch workspace e+1",
+        "on-scroll-down": "hyprctl dispatch workspace e-1",
+        "all-outputs": true,
+        "persistent-workspaces": {
+            "*": 10
+        },
+        "disable-scroll": false
+    },
+
+    /* ============================================================
+       WINDOW TITLE
+       ============================================================ */
+    "hyprland/window": {
+        "format": "{}",
+        "max-length": 50,
+        "rewrite": {
+            "(.*) — Mozilla Firefox": "󰈹 $1",
+            "(.*) — Visual Studio Code": "󰨞 $1",
+            "(.*) — Code": "󰨞 $1",
+            "(.*) — kitty": " $1",
+            "(.*) — Thunar": "󰉋 $1",
+            "(.*) — Spotify": " $1",
+            "(.*) — mpv": " $1",
+            "": ""
+        },
+        "separate-outputs": false
+    },
+
+    /* ============================================================
+       CLOCK
+       ============================================================ */
+    "clock": {
+        "format": "{:%H:%M}",
+        "format-alt": "{:%a, %d %b}",
+        "tooltip-format": "<big><b>{:%A}</b></big>\n<tt>{:%d %B %Y}</tt>\n\n<tt>{calendar}</tt>",
+        "calendar": {
+            "mode": "month",
+            "on-click-right": "mode",
+            "format": {
+                "months": "<span color='#cba6f7'><b>{}</b></span>",
+                "days": "<span color='#cdd6f4'>{}</span>",
+                "weeks": "<span color='#fab387'>W{}</span>",
+                "weekdays": [
+                    "<span color='#f38ba8'>S</span>",
+                    "<span color='#a6e3a1'>M</span>",
+                    "<span color='#a6e3a1'>T</span>",
+                    "<span color='#a6e3a1'>W</span>",
+                    "<span color='#a6e3a1'>T</span>",
+                    "<span color='#a6e3a1'>F</span>",
+                    "<span color='#f38ba8'>S</span>"
+                ],
+                "today": "<span color='#cba6f7'><b><u>{}</u></b></span>"
+            }
+        },
+        "interval": 30,
+        "on-click": "mode",
+        "on-click-right": "exec firefox --new-window https://calendar.google.com"
+    },
+
+    /* ============================================================
+       PULSEAUDIO
+       ============================================================ */
+    "pulseaudio": {
+        "format": "{icon}",
+        "format-muted": "󰝟",
+        "format-icons": {
+            "headphone": "󰋋",
+            "headset": "󰋎",
+            "handsfree": "󰋎",
+            "portable": "󰕾",
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "on-click": "pavucontrol",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
+        "scroll-step": 5,
+        "ignored-sinks": ["Easy Effects Sink"],
+        "tooltip": true,
+        "tooltip-format": "<b>{desc}</b>  {volume}%\n{format_source}"
+    },
+
+    /* ============================================================
+       NETWORK
+       ============================================================ */
+    "network": {
+        "format-wifi": "󰖩",
+        "format-ethernet": "󰈀",
+        "format-disconnected": "󰤭",
+        "format-disabled": "󰤭",
+        "tooltip-format": "<b>{essid}</b>  {signalStrength}%\nIP: {ipaddr}\n{ifname} via {gwaddr}",
+        "on-click": "nm-connection-editor",
+        "interval": 5
+    },
+
+    /* ============================================================
+       BLUETOOTH
+       ============================================================ */
+    "bluetooth": {
+        "format": "󰂯",
+        "format-connected": "󰂱",
+        "format-disabled": "",
+        "format-off": "",
+        "format-no-controller": "",
+        "on-click": "blueman-manager",
+        "tooltip-format": "<b>{name}</b>\n{num_connections} connected\n{controller_address}",
+        "tooltip": true
+    },
+
+    /* ============================================================
+       CPU
+       ============================================================ */
+    "cpu": {
+        "format": " {usage}%",
+        "interval": 3,
+        "tooltip": true,
+        "tooltip-format": "CPU: {usage}%\nFrequency: {frequency GHz} GHz",
+        "min-length": 10,
+        "states": {
+            "warning": 70,
+            "critical": 90
+        }
+    },
+
+    /* ============================================================
+       MEMORY
+       ============================================================ */
+    "memory": {
+        "format": " {percentage}%",
+        "interval": 3,
+        "tooltip": true,
+        "tooltip-format": "RAM: {used:0.1f}GiB / {total:0.1f}GiB",
+        "min-length": 10,
+        "states": {
+            "warning": 80,
+            "critical": 95
+        }
+    },
+
+    /* ============================================================
+       DISK
+       ============================================================ */
+    "disk": {
+        "format": " {percentage_used}%",
+        "interval": 60,
+        "path": "/",
+        "tooltip": true,
+        "tooltip-format": "Disk: {used:0.1f}GiB / {total:0.1f}GiB\nMounted: {path}",
+        "states": {
+            "warning": 85,
+            "critical": 95
+        }
+    },
+
+    /* ============================================================
+       CUSTOM: NOW PLAYING
+       ============================================================ */
+    "custom/player": {
+        "format": "{}",
+        "return-type": "json",
+        "max-length": 40,
+        "exec": "playerctl -a metadata --format '{\"text\": \"{{artist}} — {{title}}\", \"class\": \"{{status}}\", \"alt\": \"{{status}}\"}' 2>/dev/null || echo '{\"text\": \"\", \"class\": \"stopped\", \"alt\": \"stopped\"}'",
+        "on-click": "playerctl play-pause",
+        "on-scroll-up": "playerctl next",
+        "on-scroll-down": "playerctl previous",
+        "on-click-right": "playerctl stop",
+        "interval": 2,
+        "escape": true,
+        "exec-if": "playerctl -a status 2>/dev/null | grep -qE 'Playing|Paused'"
+    },
+
+    /* ============================================================
+       CUSTOM: NOTIFICATIONS
+       ============================================================ */
+    "custom/notification": {
+        "format": "󰂚 {}",
+        "tooltip": true,
+        "exec": "dunstctl count 2>/dev/null | head -1 || echo '{\"text\": \"0\"}'",
+        "on-click": "dunstctl history-pop",
+        "on-click-right": "dunstctl close-all",
+        "return-type": "json",
+        "interval": 3,
+        "exec-if": "pgrep dunst"
+    },
+
+    /* ============================================================
+       CUSTOM: PACKAGE UPDATES
+       ============================================================ */
+    "custom/updates": {
+        "format": "󰏗 {}",
+        "tooltip": true,
+        "interval": 3600,
+        "exec": "checkupdates 2>/dev/null | wc -l | tr -d ' ' | xargs -I{} echo '{\"text\": \"{}\", \"tooltip\": \"'$(checkupdates 2>/dev/null | head -20 | paste -sd '\\n' | sed 's/^/• /' 2>/dev/null)'\"}' || echo '{\"text\": \"0\"}'",
+        "on-click": "kitty -e sh -c 'sudo pacman -Syu'",
+        "exec-if": "command -v checkupdates &>/dev/null",
+        "return-type": "json"
+    },
+
+    /* ============================================================
+       CUSTOM: MENU
+       ============================================================ */
+    "custom/menu": {
+        "format": "",
+        "on-click": "rofi -show drun -config ~/.config/rofi/config.rasi",
+        "on-click-right": "rofi -show run -config ~/.config/rofi/config.rasi",
+        "tooltip": "Applications Menu"
+    },
+
+    /* ============================================================
+       CUSTOM: POWER
+       ============================================================ */
+    "custom/power": {
+        "format": "⏻",
+        "on-click": "wlogout -p layer-shell",
+        "tooltip": "Power Menu\nClick to shutdown/reboot/logout"
+    },
+
+    /* ============================================================
+       CUSTOM: WEATHER
+       ============================================================ */
+    "custom/weather": {
+        "format": "{}",
+        "interval": 1800,
+        "exec": "curl -s 'wttr.in?format=1' 2>/dev/null | sed 's/[+ ]//g' || echo ''",
+        "tooltip": true,
+        "exec-if": "ping -c 1 1.1.1.1 >/dev/null 2>&1",
+        "on-click": "firefox 'https://wttr.in'"
+    },
+
+    /* ============================================================
+       TRAY
+       ============================================================ */
+    "tray": {
+        "icon-size": 16,
+        "spacing": 6
+    }
+}
