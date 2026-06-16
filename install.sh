@@ -239,7 +239,8 @@ if [[ "$SKIP_PACKAGES" == false ]]; then
         rofi-wayland
         dunst
         kitty
-        grimblast
+        grim
+        slurp
         hyprlock
         hypridle
         hyprpaper
@@ -315,6 +316,7 @@ if [[ "$SKIP_AUR" == false && "$SKIP_PACKAGES" == false ]]; then
 
     AUR_PACKAGES=(
         wlogout
+        grimblast-git
         bibata-cursor-theme-bin
         tela-circle-icon-theme-bin
         catppuccin-sddm-theme

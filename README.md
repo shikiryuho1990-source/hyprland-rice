@@ -16,7 +16,7 @@ Modern, clean, minimal, full-featured Hyprland configuration with Catppuccin Moc
 | 🔒 **Hyprlock** | Blurred lockscreen with clock & date |
 | 💤 **Hypridle** | Auto-dim, lock, DPMS off, suspend |
 | 🖼️ **Hyprpaper** | Wallpaper management |
-| 📸 **Screenshots** | Grimblast: PrtSc=copy, Shift+PrtSc=area copy, Super+PrtSc=output, Super+Shift+PrtSc=save |
+| 📸 **Screenshots** | Grimblast: PrtSc=copy, Shift+PrtSc=area copy, Super+PrtSc=output, Super+Shift+PrtSc=save (via grim+slurp) |
 | ⌨️ **Keybindings** | VIM-style navigation, workspaces, media keys |
 | 🖱️ **Touchpad** | Natural scroll, tap-to-click, 3-finger swipe workspaces |
 | 🎮 | **Gaming** | Fullscreen rules for games |
@@ -119,10 +119,10 @@ bash install.sh --no-packages --no-aur
 
 ```bash
 # 1. Install packages
-sudo pacman -S hyprland waybar rofi-wayland dunst kitty grimblast hyprlock hypridle hyprpaper brightnessctl playerctl wl-clipboard cliphist polkit-gnome xdg-desktop-portal-hyprland pipewire pipewire-pulse wireplumber thunar firefox ttf-meslo-nerd ttf-jetbrains-mono-nerd ttf-firacode-nerd noto-fonts-emoji networkmanager blueman bluez bluez-utils nm-connection-editor jq
+sudo pacman -S hyprland waybar rofi-wayland dunst kitty grim slurp hyprlock hypridle hyprpaper brightnessctl playerctl wl-clipboard cliphist polkit-gnome xdg-desktop-portal-hyprland pipewire pipewire-pulse wireplumber thunar firefox ttf-meslo-nerd ttf-jetbrains-mono-nerd ttf-firacode-nerd noto-fonts-emoji networkmanager blueman bluez bluez-utils nm-connection-editor jq
 
 # 2. AUR packages
-yay -S wlogout bibata-cursor-theme-bin tela-circle-icon-theme-bin
+yay -S wlogout grimblast-git bibata-cursor-theme-bin tela-circle-icon-theme-bin
 
 # 3. Link config
 bash Hyprland/install.sh --no-packages --no-aur
